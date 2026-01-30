@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aktualna lista torrent trackerów z wielu źródeł. Skopiuj i dodaj do swojego klienta torrent.">
+    <title>Lista Torrent Trackerów - Aktualne Trackery 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="main-title">📡 Lista Torrent Trackerów</h1>
+            <p id="subtitle">Aktualne trackery z wielu źródeł - gotowe do skopiowania</p>
+            <button id="lang-toggle" class="btn-lang">🇬🇧 EN</button>
+            <p id="tracker-stats" aria-live="polite"></p>
+        </header>
+
+        <main>
+            <div class="status-panel" id="status-panel">
+            </div>
+
+            <div class="stats-extended" id="stats-extended">
+            </div>
+
+            <div class="filter-section">
+                <h3 id="filter-title">🔍 Filtrowanie</h3>
+                <div class="filter-controls">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="filter-http" checked>
+                        <span id="label-http">HTTP/HTTPS</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="filter-udp" checked>
+                        <span id="label-udp">UDP</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="filter-ws" checked>
+                        <span id="label-ws">WS/WSS</span>
+                    </label>
+                </div>
+                <h3 style="margin-top: 20px;" id="options-title">⚙️ Opcje</h3>
+                <div class="filter-controls">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="enable-cache" checked>
+                        <span id="label-cache">Używaj cache (szybsze ładowanie)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="copy-button" class="btn">
+                    <span class="icon">📋</span> <span id="btn-copy">Skopiuj</span>
+                </button>
+                <button id="export-button" class="btn">
+                    <span class="icon">💾</span> <span id="btn-export">Pobierz</span>
+                </button>
+                <button id="refresh-button" class="btn">
+                    <span class="icon">🔄</span> <span id="btn-refresh">Odśwież</span>
+                </button>
+            </div>
+
+            <div class="tracker-list-container">
+                <textarea id="tracker-list" readonly></textarea>
+            </div>
+        </main>
+    </div>
+</body>
+</html> 
