@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const stats = analyzeTrackers(allTrackers);
         const filtered = analyzeTrackers(filteredTrackers);
-        trackerStats.textContent = `📊 ${t('statsFiltered', filtered.total, stats.total)}`;
+        trackerStats.textContent = `${t('statsFiltered', filtered.total, stats.total)}`;
     }
 
     function exportToFile() {
@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const stats = analyzeTrackers(allTrackers);
             displayExtendedStats(stats);
-            trackerStats.textContent = `📊 ${t('statsCache', stats.total)}`;
+            trackerStats.textContent = `${t('statsCache', stats.total)}`;
             updateLastFetchTime();
             
             statusPanel.style.display = 'none';
@@ -353,16 +353,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const stats = analyzeTrackers(allTrackers);
                 displayExtendedStats(stats);
                 
-                trackerStats.textContent = `📊 ${t('statsDownloaded', totalFetched, uniqueCount, duplicatesCount)}`;
+                trackerStats.textContent = `${t('statsDownloaded', totalFetched, uniqueCount, duplicatesCount)}`;
                 updateLastFetchTime();
             } else {
                 trackerList.value = t('errorNoTrackers');
-                trackerStats.textContent = `⚠️ ${t('errorData')}`;
+                trackerStats.textContent = `err:${t('errorData')}`;
             }
         } catch (error) {
             console.error('General error:', error);
             trackerList.value = t('errorGeneral');
-            trackerStats.textContent = `⚠️ ${t('errorData')}`;
+            trackerStats.textContent = `err: ${t('errorData')}`;
         } finally {
             setButtonsState(false);
         }
@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await navigator.clipboard.writeText(trackerList.value);
                 const originalHTML = copyButton.innerHTML;
-                copyButton.innerHTML = `<span class="icon">✅</span> <span>${t('copied')}</span>`;
+                copyButton.innerHTML = `<span class="icon"></span> <span>${t('copied')}</span>`;
                 copyButton.classList.add('success');
                 
                 setTimeout(() => {
