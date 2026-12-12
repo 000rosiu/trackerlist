@@ -1,2 +1,2 @@
 # torrent.000r.ovh
-## Current BItTorrent trackers list
+## Current BitTorrent trackers list
